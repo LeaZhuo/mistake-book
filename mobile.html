@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LexNote Parent · 高中英语错题本（父母移动端）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'PingFang SC', 'Microsoft YaHei', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* 延续孩子端同款 macOS 灵动紫毛玻璃渐变壁纸 */
+    body {
+      background:
+        radial-gradient(circle at 14% 16%, rgba(216, 180, 254, 0.78) 0%, transparent 45%),
+        radial-gradient(circle at 86% 18%, rgba(244, 114, 182, 0.45) 0%, transparent 42%),
+        radial-gradient(circle at 80% 84%, rgba(167, 139, 250, 0.58) 0%, transparent 48%),
+        radial-gradient(circle at 18% 86%, rgba(251, 207, 232, 0.72) 0%, transparent 45%),
+        linear-gradient(135deg, #F3E8FF 0%, #EDE9FE 50%, #FCE7F3 100%);
+      background-attachment: fixed;
+      color: #1E1B4B;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 桌面端 9:16 手机外框，移动端全屏自适应 */
+    .phone-frame {
+      width: 100%;
+      max-width: 430px;
+      height: 100dvh;
+      background: rgba(255, 255, 255, 0.76);
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow:
+        0 28px 70px -18px rgba(109, 40, 217, 0.25),
+        0 10px 26px -8px rgba(236, 72, 153, 0.14),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.92);
+    }
+
+    @media (min-width: 640px) {
+      .phone-frame {
+        height: min(860px, 94dvh);
+        border-radius: 44px;
+        padding: 0;
+        position: relative;
+      }
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 6px 18px -4px rgba(124, 58, 237, 0.08);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+    }
+    .glass-card:active {
+      transform: scale(0.985);
+    }
+
+    .spring-btn {
+      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+    }
+    .spring-btn:active {
+      transform: scale(0.95);
+    }
+
+    .fade-up {
+      animation: fadeUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* 打印专用样式：隐藏手机外框与壁纸，输出纯净 A4 */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .phone-frame {
+        max-width: 100% !important;
+        height: auto !important;
+        border: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        background: #FFFFFF !important;
+        backdrop-filter: none !important;
+      }
+      #print-preview-modal {
+        position: static !important;
+        inset: auto !important;
+        background: #FFFFFF !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+      #print-sheet-card {
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 12mm 14mm !important;
+        max-width: 100% !important;
+      }
+      .print-item {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-dvh sm:py-5 flex items-center justify-center overflow-hidden">
+
+  <!-- 手机外框容器 -->
+  <div class="phone-frame flex flex-col overflow-hidden relative">
+
+    <!-- 顶部灵动岛 & 状态栏（桌面端外框感 + 移动端精简栏） -->
+    <header class="no-print shrink-0 px-4 pt-3 pb-2.5 bg-white/65 backdrop-blur-xl border-b border-purple-200/50 z-20">
+      <div class="hidden sm:flex items-center justify-between text-[11px] font-bold text-indigo-950/75 mb-2 px-1">
+        <span>9:41</span>
+        <div class="w-24 h-5 rounded-full bg-indigo-950 flex items-center justify-end pr-2">
+          <span class="w-2 h-2 rounded-full bg-violet-400/80"></span>
+        </div>
+        <span>5G · 100%</span>
+      </div>
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-violet-600 via-purple-600 to-fuchsia-500 text-white flex items-center justify-center text-base shadow-md shadow-purple-500/25 shrink-0">
+            💜
+          </div>
+          <div class="min-w-0">
+            <div class="text-sm font-extrabold text-indigo-950 truncate flex items-center gap-1.5">
+              <span>LexNote 家长端</span>
+              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-fuchsia-100 text-fuchsia-700 border border-fuchsia-200/70">高中英语</span>
+            </div>
+            <div id="header-sync-subtitle" class="text-[11px] text-purple-700/75 truncate">单机本地 · 同步就绪</div>
+          </div>
+        </div>
+        <button onclick="switchTab('sync')" class="spring-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-purple-100/80 text-purple-800 border border-purple-200/70 shrink-0">
+          🔄 合并进度
+        </button>
+      </div>
+    </header>
+
+    <!-- 可滚动主内容区 -->
+    <main id="main-scroll" class="no-print flex-1 overflow-y-auto px-3.5 py-3.5 space-y-4">
+
+      <!-- Tab 1: 监控看板 -->
+      <section id="view-dashboard" class="fade-up space-y-3.5">
+        <!-- 首屏 3 项核心指标 -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="glass-card rounded-2xl p-3.5 border-l-4 border-l-amber-400">
+            <div class="text-[11px] font-bold text-amber-800 flex items-center justify-between">
+              <span>今日待复习剩余</span>
+              <span>⚡</span>
+            </div>
+            <div id="kpi-due-count" class="text-2xl font-extrabold text-indigo-950 mt-1">0</div>
+            <div class="text-[10px] text-purple-700/70 mt-0.5">含重点盯防题</div>
+          </div>
+          <div class="glass-card rounded-2xl p-3.5 border-l-4 border-l-rose-400">
+            <div class="text-[11px] font-bold text-rose-700 flex items-center justify-between">
+              <span>逾期未做题</span>
+              <span>⏰</span>
+            </div>
+            <div id="kpi-overdue-count" class="text-2xl font-extrabold text-indigo-950 mt-1">0</div>
+            <div class="text-[10px] text-purple-700/70 mt-0.5">建议优先加急</div>
+          </div>
+        </div>
+
+        <!-- 高频错因分布（带可视化进度条） -->
+        <div class="glass-card rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-extrabold text-indigo-950 flex items-center gap-1.5">
+              <span>📊 高频错因分布</span>
+            </h2>
+            <span id="kpi-total-accuracy" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800">总正确率 0%</span>
+          </div>
+          <div id="reason-bars" class="space-y-2.5"></div>
+        </div>
+
+        <!-- 快捷筛选胶囊 -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <button onclick="setDashFilter('all')" id="df-all" class="dash-filter px-3 py-1.5 rounded-full text-xs font-bold shrink-0 transition">全部错题</button>
+          <button onclick="setDashFilter('priority')" id="df-priority" class="dash-filter px-3 py-1.5 rounded-full text-xs font-bold shrink-0 transition">🎯 重点盯防</button>
+          <button onclick="setDashFilter('overdue')" id="df-overdue" class="dash-filter px-3 py-1.5 rounded-full text-xs font-bold shrink-0 transition">⏰ 逾期未做</button>
+          <button onclick="setDashFilter('stubborn')" id="df-stubborn" class="dash-filter px-3 py-1.5 rounded-full text-xs font-bold shrink-0 transition">🪸 顽固错题</button>
+        </div>
+
+        <!-- 错题监控清单 -->
+        <div id="dashboard-list" class="space-y-2.5"></div>
+      </section>
+
+      <!-- Tab 2: 拍照录题与 AI 槽位 -->
+      <section id="view-capture" class="hidden fade-up space-y-3.5">
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-base font-extrabold text-indigo-950">📸 拍照录题</h1>
+            <p class="text-[11px] text-purple-700/75">支持相机/相册选图、草稿保存与 BYOK AI 槽位</p>
+          </div>
+          <button onclick="resetCaptureForm()" class="text-xs font-bold text-purple-700 px-2.5 py-1 rounded-full bg-white/80 border border-purple-200">清空</button>
+        </div>
+
+        <form id="capture-form" onsubmit="handleCaptureSubmit(event)" class="space-y-3">
+          <!-- 相机 / 相册 / 拖拽上传区 -->
+          <div id="capture-dropzone" class="glass-card border-2 border-dashed border-purple-300 rounded-2xl p-4 text-center space-y-2.5">
+            <input id="camera-input" type="file" accept="image/*" capture="environment" class="hidden" onchange="onImagePicked(event)" />
+            <input id="gallery-input" type="file" accept="image/*" class="hidden" onchange="onImagePicked(event)" />
+
+            <div id="capture-preview-wrap" class="hidden space-y-2">
+              <img id="capture-preview-img" src="" alt="错题预览" class="max-h-44 mx-auto rounded-xl border border-purple-200 object-contain" />
+              <button type="button" onclick="clearCaptureImage()" class="text-xs font-bold text-rose-600">移除图片</button>
+            </div>
+
+            <div id="capture-placeholder" class="space-y-2">
+              <div class="text-2xl">📷</div>
+              <div class="text-xs font-bold text-indigo-950">拍下试卷错题或从相册选择</div>
+              <div class="flex items-center justify-center gap-2 pt-1">
+                <button type="button" onclick="document.getElementById('camera-input').click()" class="spring-btn px-3.5 py-1.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-violet-600 to-fuchsia-500 shadow-sm">
+                  调用相机
+                </button>
+                <button type="button" onclick="document.getElementById('gallery-input').click()" class="spring-btn px-3.5 py-1.5 rounded-full text-xs font-bold text-purple-800 bg-purple-100 border border-purple-200">
+                  相册选图
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- BYOK AI 识题槽位 -->
+          <div class="glass-card rounded-2xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-indigo-950">✨ AI 识题与变式解析槽位</span>
+              <span id="capture-ai-pill" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">单机草稿模式</span>
+            </div>
+            <button type="button" id="ai-fill-btn" onclick="runParentAIAnalyze()" class="spring-btn w-full py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-violet-600/15 to-fuchsia-500/15 text-purple-900 border border-purple-300/80">
+              一键触发 AI 识题 / 变式解析填充
+            </button>
+            <div id="ai-variant-preview" class="hidden text-[11px] p-2.5 rounded-xl bg-purple-50/90 border border-purple-200/70 text-indigo-950 leading-relaxed"></div>
+          </div>
+
+          <!-- 题型 & 错因 -->
+          <div class="glass-card rounded-2xl p-3.5 space-y-3">
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-bold text-purple-900 mb-1">题型</label>
+                <select id="cap-type" class="w-full px-2.5 py-2 text-xs font-semibold bg-purple-50/70 border border-purple-200 rounded-xl">
+                  <option value="语法填空">语法填空</option>
+                  <option value="完形填空">完形填空</option>
+                  <option value="阅读理解">阅读理解</option>
+                  <option value="七选五">七选五</option>
+                  <option value="读后续写/写作">读后续写/写作</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-purple-900 mb-1">错因标签</label>
+                <select id="cap-reason" class="w-full px-2.5 py-2 text-xs font-semibold bg-purple-50/70 border border-purple-200 rounded-xl">
+                  <option value="非谓语动词">非谓语动词</option>
+                  <option value="熟词生义">熟词生义</option>
+                  <option value="长难句/态度推断">长难句/态度推断</option>
+                  <option value="逻辑衔接">逻辑衔接</option>
+                  <option value="高级句式/固定搭配">高级句式/固定搭配</option>
+                  <option value="时态语态">时态语态</option>
+                  <option value="审题失误">审题失误</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-purple-900 mb-1">题干内容（支持粘贴）</label>
+              <textarea id="cap-question" rows="3" required placeholder="输入或粘贴英语题干..." class="w-full px-3 py-2 text-xs bg-purple-50/70 border border-purple-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/30"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-purple-900 mb-1">正确答案</label>
+              <input id="cap-answer" type="text" required placeholder="例如：conducted" class="w-full px-3 py-2 text-xs bg-purple-50/70 border border-purple-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/30" />
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-purple-900 mb-1">父母一句话批注 / 鼓励留言</label>
+              <input id="cap-note" type="text" placeholder="例如：注意被动语态，这道题你一定能拿下！" class="w-full px-3 py-2 text-xs bg-purple-50/70 border border-purple-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500/30" />
+            </div>
+
+            <label class="flex items-center justify-between px-3 py-2 rounded-xl bg-fuchsia-50/80 border border-fuchsia-200/70 text-xs font-bold text-fuchsia-900">
+              <span>🎯 设为重点盯防 / 加急重做</span>
+              <input id="cap-priority" type="checkbox" checked class="accent-fuchsia-600 w-4 h-4" />
+            </label>
+
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button type="button" onclick="saveCaptureDraft()" class="spring-btn py-2.5 rounded-full text-xs font-bold text-purple-800 bg-purple-100 border border-purple-200">
+                存为草稿
+              </button>
+              <button type="submit" class="spring-btn py-2.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-violet-600 to-fuchsia-500 shadow-md shadow-purple-500/25">
+                入库并下发 ✨
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- 草稿箱 -->
+        <div id="drafts-section" class="hidden glass-card rounded-2xl p-3.5 space-y-2">
+          <div class="text-xs font-extrabold text-indigo-950">📝 本地草稿箱</div>
+          <div id="drafts-list" class="space-y-2"></div>
+        </div>
+      </section>
+
+      <!-- Tab 3: 组卷下发 -->
+      <section id="view-bundle" class="hidden fade-up space-y-3.5">
+        <div>
+          <h1 class="text-base font-extrabold text-indigo-950">🖨️ 组卷与下发</h1>
+          <p class="text-[11px] text-purple-700/75">筛选勾选错题，实时预览 A4 打印卷或导出“今日闯关包” JSON</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-3.5 space-y-2.5">
+          <div class="grid grid-cols-2 gap-2">
+            <select id="bundle-type" onchange="renderBundleList()" class="px-2.5 py-1.5 text-xs font-semibold bg-purple-50/70 border border-purple-200 rounded-xl">
+              <option value="">全部题型</option>
+              <option value="语法填空">语法填空</option>
+              <option value="完形填空">完形填空</option>
+              <option value="阅读理解">阅读理解</option>
+              <option value="七选五">七选五</option>
+              <option value="读后续写/写作">读后续写/写作</option>
+            </select>
+            <select id="bundle-mode" onchange="renderBundleList()" class="px-2.5 py-1.5 text-xs font-semibold bg-purple-50/70 border border-purple-200 rounded-xl">
+              <option value="all">全部错题</option>
+              <option value="stubborn">🪸 仅顽固错题（正确率&lt;60%）</option>
+              <option value="priority">🎯 仅重点盯防</option>
+            </select>
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <span id="bundle-selected-label" class="font-bold text-purple-800">已选 0 题</span>
+            <div class="flex gap-2">
+              <button onclick="selectAllFilteredBundle()" class="text-violet-700 font-bold hover:underline">全选当前</button>
+              <button onclick="clearBundleSelection()" class="text-rose-600 font-bold hover:underline">清空</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="bundle-list" class="space-y-2"></div>
+
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button onclick="openPrintPreview('pure')" class="spring-btn py-2.5 rounded-full text-xs font-bold text-purple-900 bg-white border border-purple-200 shadow-xs">
+            📄 A4 去答案版预览
+          </button>
+          <button onclick="openPrintPreview('answer')" class="spring-btn py-2.5 rounded-full text-xs font-bold text-purple-900 bg-white border border-purple-200 shadow-xs">
+            📖 A4 解析版预览
+          </button>
+        </div>
+
+        <button onclick="exportChallengePack()" class="spring-btn w-full py-3 rounded-full text-xs font-extrabold text-white bg-gradient-to-r from-violet-600 via-purple-600 to-fuchsia-500 shadow-md shadow-purple-500/25">
+          🚀 一键导出“今日闯关包” JSON
+        </button>
+      </section>
+
+      <!-- Tab 4: 同步与设置 -->
+      <section id="view-sync" class="hidden fade-up space-y-3.5">
+        <div>
+          <h1 class="text-base font-extrabold text-indigo-950">🔄 同步与设置</h1>
+          <p class="text-[11px] text-purple-700/75">合并孩子端进度 JSON、导出全量备份与配置 BYOK AI</p>
+        </div>
+
+        <!-- 孩子端进度合并 -->
+        <div class="glass-card rounded-2xl p-4 space-y-2.5">
+          <div class="text-xs font-extrabold text-indigo-950">📥 合并孩子端进度 JSON</div>
+          <p class="text-[11px] text-purple-700/75 leading-relaxed">导入孩子端导出的 JSON，按题目 ID 合并最新作答历史、正确率与复习周期。</p>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <label class="spring-btn flex items-center justify-center py-2.5 px-3 rounded-full text-xs font-bold text-white bg-indigo-950 cursor-pointer">
+              <span>导入孩子进度</span>
+              <input type="file" accept="application/json" class="hidden" onchange="mergeChildJSON(event)" />
+            </label>
+            <button onclick="exportFullBackup()" class="spring-btn py-2.5 px-3 rounded-full text-xs font-bold text-purple-900 bg-white border border-purple-200">
+              导出全量备份
+            </button>
+          </div>
+        </div>
+
+        <!-- 同 Wi-Fi 局域网收件箱槽位 -->
+        <div class="glass-card rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-indigo-950">📡 同 Wi-Fi 局域网收件箱</span>
+            <span id="lan-status-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-700">未连接</span>
+          </div>
+          <input id="lan-url" type="text" placeholder="http://192.168.1.105:8080/inbox" class="w-full px-3 py-2 text-xs bg-purple-50/70 border border-purple-200 rounded-xl" />
+          <button onclick="testLanInbox()" class="spring-btn w-full py-2 rounded-full text-xs font-bold text-purple-900 bg-purple-100/80 border border-purple-200">
+            测试局域网收件箱连接
+          </button>
+        </div>
+
+        <!-- BYOK AI 接口配置 -->
+        <div class="glass-card rounded-2xl p-4 space-y-2.5">
+          <div class="text-xs font-extrabold text-indigo-950">🤖 BYOK AI 接口设置（仅存本地）</div>
+          <input id="cfg-endpoint" type="url" placeholder="https://api.openai.com/v1/chat/completions" class="w-full px-3 py-2 text-xs bg-purple-50/70 border border-purple-200 rounded-xl" />
+          <input id="cfg-key" type="password" placeholder="API Key (sk-...)" class="w-full px-3 py-2 text-xs bg-purple-50/70 border border-purple-200 rounded-xl" />
+          <input id="cfg-model" type="text" placeholder="Model (如 gpt-4o-mini)" class="w-full px-3 py-2 text-xs bg-purple-50/70 border border-purple-200 rounded-xl" />
+          <button onclick="saveParentAIConfig()" class="spring-btn w-full py-2.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-violet-600 to-fuchsia-500 shadow-sm">
+            保存 AI 设置
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 底部 4 个 Tab 导航 -->
+    <nav id="bottom-nav" class="no-print shrink-0 bg-white/85 backdrop-blur-xl border-t border-purple-200/60 px-2 py-1.5 grid grid-cols-4 gap-1 z-20"></nav>
+
+    <!-- 错题详情与干预抽屉 -->
+    <div id="detail-drawer" class="no-print hidden fixed sm:absolute inset-0 z-40 bg-indigo-950/35 backdrop-blur-xs flex items-end justify-center" onclick="if(event.target===this) closeDrawer()">
+      <div id="detail-drawer-content" class="fade-up w-full max-h-[86%] overflow-y-auto rounded-t-3xl bg-white/95 backdrop-blur-2xl border-t border-white p-5 space-y-4 shadow-2xl"></div>
+    </div>
+
+    <!-- A4 打印预览弹窗 -->
+    <div id="print-preview-modal" class="hidden fixed sm:absolute inset-0 z-50 bg-indigo-950/45 backdrop-blur-sm flex flex-col p-3 sm:p-4 overflow-y-auto">
+      <div class="no-print flex items-center justify-between bg-white/95 rounded-2xl px-4 py-2.5 mb-3 shadow-md">
+        <div class="flex items-center gap-2">
+          <span id="print-mode-badge" class="text-xs font-extrabold text-purple-900">A4 去答案版</span>
+          <button onclick="switchPrintSheetMode()" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-purple-100 text-purple-800">切换版本</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="window.print()" class="spring-btn px-3.5 py-1.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-violet-600 to-fuchsia-500">打印 / PDF</button>
+          <button onclick="closePrintPreview()" class="px-3 py-1.5 rounded-full text-xs font-bold text-slate-600 bg-slate-100">关闭</button>
+        </div>
+      </div>
+      <div id="print-sheet-card" class="bg-white rounded-2xl p-6 shadow-xl text-slate-900 space-y-5"></div>
+    </div>
+
+    <!-- 轻提示 Toast -->
+    <div id="toast" class="no-print hidden fixed sm:absolute top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-indigo-950/90 text-white text-xs font-bold shadow-lg whitespace-nowrap"></div>
+  </div>
+
+  <script>
+    const DB_KEY = 'lexnote_parent_mistakes_v1';
+    const DRAFT_KEY = 'lexnote_parent_drafts_v1';
+    const AI_KEY = 'lexnote_parent_ai_cfg_v1';
+    const LAN_KEY = 'lexnote_parent_lan_url_v1';
+
+    function dateOffset(days) {
+      const d = new Date();
+      d.setHours(0, 0, 0, 0);
+      d.setDate(d.getDate() + days);
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    }
+
+    const SEED_DATA = [
+      {
+        id: 'eng_demo_001',
+        createdAt: dateOffset(-4),
+        type: '语法填空',
+        errorReason: '非谓语动词',
+        questionText: 'The research _______ (conduct) by the medical team last year has led to a major breakthrough.',
+        imageData: null,
+        answer: 'conducted',
+        note: '被动关系 + 过去时间状语，用过去分词作后置定语。',
+        reviewCount: 1,
+        nextReviewDate: dateOffset(0),
+        status: 'active',
+        masteredAt: null,
+        priority: true,
+        parentMessage: '这题考了两次，先看主语和动词关系再落笔！',
+        history: [
+          { date: dateOffset(-3), correct: false },
+          { date: dateOffset(-1), correct: true }
+        ]
+      },
+      {
+        id: 'eng_demo_002',
+        createdAt: dateOffset(-6),
+        type: '完形填空',
+        errorReason: '熟词生义',
+        questionText: 'The committee decided to _______ the pressing issue of school safety first.\nA. address  B. ignore  C. postpone  D. deny',
+        imageData: null,
+        answer: 'A. address',
+        note: 'address 在语境中表示“设法解决、处理（问题）”。',
+        reviewCount: 0,
+        nextReviewDate: dateOffset(-2),
+        status: 'active',
+        masteredAt: null,
+        priority: true,
+        parentMessage: '已经逾期 2 天啦，今晚务必拿下！',
+        history: [
+          { date: dateOffset(-5), correct: false },
+          { date: dateOffset(-3), correct: false },
+          { date: dateOffset(-2), correct: false }
+        ]
+      },
+      {
+        id: 'eng_demo_003',
+        createdAt: dateOffset(-5),
+        type: '阅读理解',
+        errorReason: '长难句/态度推断',
+        questionText: 'What is the author’s attitude toward AI tutoring in "Rarely has a tool promised so much while raising questions about equity"?',
+        imageData: null,
+        answer: 'B. Cautiously objective',
+        note: '否定倒装 + while 转折对比，体现审慎客观。',
+        reviewCount: 1,
+        nextReviewDate: dateOffset(-1),
+        status: 'active',
+        masteredAt: null,
+        priority: false,
+        parentMessage: '长难句拆主干很关键，加油。',
+        history: [
+          { date: dateOffset(-4), correct: true },
+          { date: dateOffset(-1), correct: false }
+        ]
+      },
+      {
+        id: 'eng_demo_004',
+        createdAt: dateOffset(-3),
+        type: '七选五',
+        errorReason: '逻辑衔接',
+        questionText: 'Many students cram before exams. _______ Instead, spaced review locks words into long-term memory.',
+        imageData: null,
+        answer: 'However, research shows last-minute cramming rarely lasts.',
+        note: '抓住后文 Instead 提示转折关系。',
+        reviewCount: 1,
+        nextReviewDate: dateOffset(0),
+        status: 'active',
+        masteredAt: null,
+        priority: false,
+        parentMessage: '逻辑词圈出来就不容易错。',
+        history: [
+          { date: dateOffset(-2), correct: true },
+          { date: dateOffset(-1), correct: true }
+        ]
+      },
+      {
+        id: 'eng_demo_005',
+        createdAt: dateOffset(-8),
+        type: '读后续写/写作',
+        errorReason: '高级句式/固定搭配',
+        questionText: 'Upgrade: When she heard the news, tears ran down her cheeks. Fix: look forward to hear from you.',
+        imageData: null,
+        answer: 'Hearing the news, tears welled up in her eyes. I look forward to hearing from you.',
+        note: 'look forward to 中 to 为介词，后接动名词。',
+        reviewCount: 3,
+        nextReviewDate: dateOffset(7),
+        status: 'mastered',
+        masteredAt: dateOffset(-1),
+        priority: false,
+        parentMessage: '作文句式升级很棒，继续保持！',
+        history: [
+          { date: dateOffset(-7), correct: false },
+          { date: dateOffset(-4), correct: true },
+          { date: dateOffset(-1), correct: true }
+        ]
+      }
+    ];
+
+    let items = [];
+    let drafts = [];
+    let activeTab = 'dashboard';
+    let dashFilter = 'all';
+    let selectedBundleIds = new Set();
+    let captureImageData = null;
+    let activeDrawerId = null;
+    let currentPrintMode = 'pure';
+
+    function esc(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => el.classList.add('hidden'), 2300);
+    }
+
+    function loadAll() {
+      try {
+        const raw = localStorage.getItem(DB_KEY);
+        items = raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(SEED_DATA));
+      } catch {
+        items = JSON.parse(JSON.stringify(SEED_DATA));
+      }
+      try {
+        drafts = JSON.parse(localStorage.getItem(DRAFT_KEY) || '[]');
+      } catch {
+        drafts = [];
+      }
+      selectedBundleIds = new Set(items.filter(i => i.priority || i.status === 'active').map(i => i.id));
+    }
+
+    function saveItems() {
+      localStorage.setItem(DB_KEY, JSON.stringify(items));
+    }
+
+    function saveDrafts() {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(drafts));
+    }
+
+    function getAccuracy(item) {
+      const h = item.history || [];
+      if (!h.length) return { label: '暂无记录', rate: 0, text: '0/0' };
+      const ok = h.filter(x => x.correct).length;
+      const rate = Math.round((ok / h.length) * 100);
+      return { label: `${ok}/${h.length} · ${rate}%`, rate, text: `${ok}/${h.length}` };
+    }
+
+    const TABS = [
+      { id: 'dashboard', icon: '📊', label: '监控看板' },
+      { id: 'capture', icon: '📸', label: '拍照录题' },
+      { id: 'bundle', icon: '🖨️', label: '组卷下发' },
+      { id: 'sync', icon: '🔄', label: '同步设置' }
+    ];
+
+    function renderNav() {
+      document.getElementById('bottom-nav').innerHTML = TABS.map(t => {
+        const active = activeTab === t.id;
+        return `
+          <button onclick="switchTab('${t.id}')" class="spring-btn flex flex-col items-center justify-center py-1 rounded-2xl text-[11px] font-bold transition ${active ? 'bg-gradient-to-b from-violet-100 to-fuchsia-100 text-violet-700' : 'text-indigo-950/60'}">
+            <span class="text-base leading-none mb-0.5">${t.icon}</span>
+            <span>${t.label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      ['dashboard', 'capture', 'bundle', 'sync'].forEach(id => {
+        document.getElementById(`view-${id}`).classList.toggle('hidden', id !== tab);
+      });
+      renderNav();
+      if (tab === 'dashboard') renderDashboard();
+      if (tab === 'capture') renderDrafts();
+      if (tab === 'bundle') renderBundleList();
+      if (tab === 'sync') loadSyncForms();
+      document.getElementById('main-scroll').scrollTop = 0;
+    }
+
+    /***********************************************************
+     * 1. 监控看板
+     ***********************************************************/
+    function setDashFilter(f) {
+      dashFilter = f;
+      renderDashboard();
+    }
+
+    function renderDashboard() {
+      const today = dateOffset(0);
+      const dueList = items.filter(i => i.status === 'active' && i.nextReviewDate <= today);
+      const overdueList = items.filter(i => i.status === 'active' && i.nextReviewDate < today);
+
+      document.getElementById('kpi-due-count').textContent = dueList.length;
+      document.getElementById('kpi-overdue-count').textContent = overdueList.length;
+
+      const allHist = items.flatMap(i => i.history || []);
+      const totalAcc = allHist.length ? Math.round((allHist.filter(x => x.correct).length / allHist.length) * 100) : 0;
+      document.getElementById('kpi-total-accuracy').textContent = `总正确率 ${totalAcc}%`;
+
+      // 高频错因分布
+      const map = {};
+      items.forEach(i => { map[i.errorReason] = (map[i.errorReason] || 0) + 1; });
+      const sorted = Object.entries(map).sort((a, b) => b[1] - a[1]).slice(0, 4);
+      const maxVal = sorted[0]?.[1] || 1;
+      document.getElementById('reason-bars').innerHTML = sorted.map(([reason, cnt]) => {
+        const pct = Math.round((cnt / maxVal) * 100);
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px] font-bold text-indigo-950/85">
+              <span>${esc(reason)}</span>
+              <span class="text-purple-700">${cnt} 题</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-purple-100 overflow-hidden">
+              <div class="h-full rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-500" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 筛选胶囊样式
+      ['all', 'priority', 'overdue', 'stubborn'].forEach(key => {
+        const btn = document.getElementById(`df-${key}`);
+        const active = dashFilter === key;
+        btn.className = `dash-filter px-3 py-1.5 rounded-full text-xs font-bold shrink-0 transition ${active ? 'bg-gradient-to-r from-violet-600 to-fuchsia-500 text-white shadow-sm' : 'bg-white/80 text-purple-900/75 border border-purple-200/70'}`;
+      });
+
+      const filtered = items.filter(i => {
+        const acc = getAccuracy(i);
+        if (dashFilter === 'priority') return !!i.priority;
+        if (dashFilter === 'overdue') return i.status === 'active' && i.nextReviewDate < today;
+        if (dashFilter === 'stubborn') return i.status === 'active' && (acc.rate < 60 || (i.history || []).filter(x => !x.correct).length >= 2);
+        return true;
+      });
+
+      document.getElementById('dashboard-list').innerHTML = filtered.map(i => {
+        const acc = getAccuracy(i);
+        const isOverdue = i.status === 'active' && i.nextReviewDate < today;
+        const badge = i.status === 'mastered'
+          ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700">已掌握</span>'
+          : isOverdue
+            ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700">逾期</span>'
+            : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">待复习</span>';
+        return `
+          <div onclick="openDrawer('${i.id}')" class="glass-card rounded-2xl p-3.5 space-y-2 cursor-pointer">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                ${badge}
+                ${i.priority ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-fuchsia-100 text-fuchsia-700">🎯 重点盯防</span>' : ''}
+                <span class="text-[11px] font-semibold text-purple-700">${esc(i.type)}</span>
+              </div>
+              <span class="text-[11px] font-extrabold text-indigo-950">${acc.label}</span>
+            </div>
+            <div class="text-xs font-semibold text-indigo-950 line-clamp-2 leading-relaxed">${esc(i.questionText)}</div>
+            ${i.parentMessage ? `<div class="text-[11px] text-fuchsia-700 bg-fuchsia-50/80 px-2.5 py-1 rounded-xl truncate">💬 ${esc(i.parentMessage)}</div>` : ''}
+          </div>
+        `;
+      }).join('') || '<div class="glass-card rounded-2xl p-6 text-center text-xs text-purple-600">当前筛选下暂无错题</div>';
+    }
+
+    function openDrawer(id) {
+      const item = items.find(x => x.id === id);
+      if (!item) return;
+      activeDrawerId = id;
+      const acc = getAccuracy(item);
+      const histHtml = (item.history || []).map(h =>
+        `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${h.correct ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${h.date} ${h.correct ? '✓' : '✕'}</span>`
+      ).join('') || '<span class="text-[11px] text-slate-400">暂无重做记录</span>';
+
+      document.getElementById('detail-drawer-content').innerHTML = `
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-extrabold text-purple-800">${esc(item.type)} · ${esc(item.errorReason)}</span>
+            <span class="text-xs font-extrabold text-indigo-950">${acc.label}</span>
+          </div>
+          <button onclick="closeDrawer()" class="text-xs font-bold text-slate-500 px-2.5 py-1 rounded-full bg-slate-100">关闭</button>
+        </div>
+
+        ${item.imageData ? `<img src="${item.imageData}" class="max-h-40 rounded-xl border border-purple-200 mx-auto object-contain" />` : ''}
+        <div class="text-xs font-semibold text-indigo-950 whitespace-pre-wrap leading-relaxed bg-purple-50/70 p-3 rounded-xl">${esc(item.questionText)}</div>
+        <div class="text-xs"><span class="font-bold text-emerald-700">参考答案：</span>${esc(item.answer)}</div>
+
+        <div class="space-y-1">
+          <div class="text-[11px] font-bold text-purple-800">重做历史</div>
+          <div class="flex flex-wrap gap-1.5">${histHtml}</div>
+        </div>
+
+        <div class="flex items-center justify-between p-3 rounded-2xl bg-fuchsia-50/80 border border-fuchsia-200/70">
+          <span class="text-xs font-bold text-fuchsia-900">🎯 重点盯防 / 加急重做</span>
+          <button onclick="togglePriority('${item.id}')" class="px-3 py-1 rounded-full text-xs font-bold ${item.priority ? 'bg-fuchsia-600 text-white' : 'bg-white text-fuchsia-700 border border-fuchsia-200'}">
+            ${item.priority ? '已盯防' : '开启盯防'}
+          </button>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="text-[11px] font-bold text-purple-800">调整复习周期</div>
+          <div class="grid grid-cols-4 gap-1.5">
+            <button onclick="setCycle('${item.id}', 1)" class="py-1.5 rounded-xl text-[11px] font-bold bg-amber-100 text-amber-900">明天</button>
+            <button onclick="setCycle('${item.id}', 3)" class="py-1.5 rounded-xl text-[11px] font-bold bg-purple-100 text-purple-900">3天后</button>
+            <button onclick="setCycle('${item.id}', 7)" class="py-1.5 rounded-xl text-[11px] font-bold bg-violet-100 text-violet-900">7天后</button>
+            <button onclick="archiveItem('${item.id}')" class="py-1.5 rounded-xl text-[11px] font-bold bg-emerald-100 text-emerald-800">归档</button>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <label class="text-[11px] font-bold text-purple-800">给孩子的鼓励 / 提醒留言</label>
+          <div class="flex gap-2">
+            <input id="drawer-msg-input" value="${esc(item.parentMessage || '')}" placeholder="写一句鼓励的话..." class="flex-1 px-3 py-2 text-xs bg-purple-50 border border-purple-200 rounded-xl" />
+            <button onclick="saveDrawerMsg('${item.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-violet-600 to-fuchsia-500">发送</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('detail-drawer').classList.remove('hidden');
+    }
+
+    function closeDrawer() {
+      document.getElementById('detail-drawer').classList.add('hidden');
+      activeDrawerId = null;
+    }
+
+    function togglePriority(id) {
+      const it = items.find(x => x.id === id);
+      if (!it) return;
+      it.priority = !it.priority;
+      saveItems();
+      renderDashboard();
+      openDrawer(id);
+      showToast(it.priority ? '🎯 已设为重点盯防' : '已取消重点盯防');
+    }
+
+    function setCycle(id, days) {
+      const it = items.find(x => x.id === id);
+      if (!it) return;
+      it.status = 'active';
+      it.masteredAt = null;
+      it.nextReviewDate = dateOffset(days);
+      saveItems();
+      renderDashboard();
+      openDrawer(id);
+      showToast(`📅 已调整为 ${days} 天后复习`);
+    }
+
+    function archiveItem(id) {
+      const it = items.find(x => x.id === id);
+      if (!it) return;
+      it.status = 'mastered';
+      it.masteredAt = dateOffset(0);
+      saveItems();
+      renderDashboard();
+      openDrawer(id);
+      showToast('🏆 已标记为归档掌握');
+    }
+
+    function saveDrawerMsg(id) {
+      const it = items.find(x => x.id === id);
+      if (!it) return;
+      it.parentMessage = document.getElementById('drawer-msg-input').value.trim();
+      saveItems();
+      renderDashboard();
+      showToast('💬 留言已保存');
+    }
+
+    /***********************************************************
+     * 2. 拍照录题与 AI 槽位
+     ***********************************************************/
+    function onImagePicked(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        captureImageData = ev.target.result;
+        document.getElementById('capture-preview-img').src = captureImageData;
+        document.getElementById('capture-preview-wrap').classList.remove('hidden');
+        document.getElementById('capture-placeholder').classList.add('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearCaptureImage() {
+      captureImageData = null;
+      document.getElementById('camera-input').value = '';
+      document.getElementById('gallery-input').value = '';
+      document.getElementById('capture-preview-wrap').classList.add('hidden');
+      document.getElementById('capture-placeholder').classList.remove('hidden');
+    }
+
+    function resetCaptureForm() {
+      document.getElementById('capture-form').reset();
+      document.getElementById('ai-variant-preview').classList.add('hidden');
+      clearCaptureImage();
+    }
+
+    function getParentAIConfig() {
+      try { return JSON.parse(localStorage.getItem(AI_KEY) || '{}'); } catch { return {}; }
+    }
+
+    async function runParentAIAnalyze() {
+      const cfg = getParentAIConfig();
+      const q = document.getElementById('cap-question').value.trim();
+      const box = document.getElementById('ai-variant-preview');
+
+      if (!cfg.endpoint || !cfg.apiKey) {
+        box.classList.remove('hidden');
+        box.innerHTML = '💡 <strong>单机草稿提示</strong>：尚未配置 BYOK API Key。你可先拍图存草稿，或前往“同步设置”填入接口后再调用真实识题与变式生成。';
+        showToast('已切换为单机草稿模式');
+        return;
+      }
+
+      const btn = document.getElementById('ai-fill-btn');
+      btn.disabled = true;
+      btn.textContent = '⏳ AI 识题与变式生成中...';
+      try {
+        const content = [
+          { type: 'text', text: `高中英语名师模式。请返回 JSON：{"questionText":"","answer":"","note":"","variant":""}。补充：${q || '见图片'}` }
+        ];
+        if (captureImageData) content.push({ type: 'image_url', image_url: { url: captureImageData } });
+        const res = await fetch(cfg.endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${cfg.apiKey}` },
+          body: JSON.stringify({ model: cfg.model || 'gpt-4o-mini', messages: [{ role: 'user', content }], temperature: 0.3 })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        const raw = (json.choices?.[0]?.message?.content || '').replace(/```json|```/g, '').trim();
+        const parsed = JSON.parse(raw);
+        if (parsed.questionText) document.getElementById('cap-question').value = parsed.questionText;
+        if (parsed.answer) document.getElementById('cap-answer').value = parsed.answer;
+        if (parsed.note) document.getElementById('cap-note').value = parsed.note;
+        if (parsed.variant) {
+          box.classList.remove('hidden');
+          box.innerHTML = `<strong>变式题：</strong>${esc(parsed.variant)}`;
+        }
+        showToast('✨ AI 填充完成');
+      } catch (err) {
+        box.classList.remove('hidden');
+        box.innerHTML = `⚠️ AI 请求失败（${esc(err.message)}），可先存为单机草稿。`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '一键触发 AI 识题 / 变式解析填充';
+      }
+    }
+
+    function saveCaptureDraft() {
+      drafts.unshift({
+        id: 'draft_' + Date.now(),
+        type: document.getElementById('cap-type').value,
+        errorReason: document.getElementById('cap-reason').value,
+        questionText: document.getElementById('cap-question').value.trim() || '（仅图片草稿）',
+        answer: document.getElementById('cap-answer').value.trim(),
+        note: document.getElementById('cap-note').value.trim(),
+        priority: document.getElementById('cap-priority').checked,
+        imageData: captureImageData
+      });
+      saveDrafts();
+      renderDrafts();
+      showToast('📝 已存为本地草稿');
+    }
+
+    function renderDrafts() {
+      const cfg = getParentAIConfig();
+      const pill = document.getElementById('capture-ai-pill');
+      pill.textContent = (cfg.endpoint && cfg.apiKey) ? 'AI 接口已就绪' : '单机草稿模式';
+      pill.className = `text-[10px] font-bold px-2 py-0.5 rounded-full ${(cfg.endpoint && cfg.apiKey) ? 'bg-purple-100 text-purple-800' : 'bg-amber-100 text-amber-800'}`;
+
+      const sec = document.getElementById('drafts-section');
+      const list = document.getElementById('drafts-list');
+      if (!drafts.length) { sec.classList.add('hidden'); return; }
+      sec.classList.remove('hidden');
+      list.innerHTML = drafts.map(d => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-purple-50/70 border border-purple-200/60">
+          <div class="min-w-0">
+            <div class="text-[11px] font-bold text-purple-900 truncate">${esc(d.type)} · ${esc(d.questionText)}</div>
+          </div>
+          <button onclick="promoteDraft('${d.id}')" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-violet-600 text-white shrink-0">入库</button>
+        </div>
+      `).join('');
+    }
+
+    function promoteDraft(id) {
+      const idx = drafts.findIndex(d => d.id === id);
+      if (idx === -1) return;
+      const d = drafts[idx];
+      items.unshift({
+        id: 'eng_' + Date.now(),
+        createdAt: dateOffset(0),
+        type: d.type,
+        errorReason: d.errorReason,
+        questionText: d.questionText,
+        imageData: d.imageData || null,
+        answer: d.answer || '待补充',
+        note: d.note || '',
+        reviewCount: 0,
+        nextReviewDate: dateOffset(0),
+        status: 'active',
+        masteredAt: null,
+        priority: !!d.priority,
+        parentMessage: d.note || '',
+        history: []
+      });
+      drafts.splice(idx, 1);
+      saveItems();
+      saveDrafts();
+      renderDrafts();
+      showToast('✨ 草稿已入库');
+    }
+
+    function handleCaptureSubmit(e) {
+      e.preventDefault();
+      const note = document.getElementById('cap-note').value.trim();
+      const newItem = {
+        id: 'eng_' + Date.now(),
+        createdAt: dateOffset(0),
+        type: document.getElementById('cap-type').value,
+        errorReason: document.getElementById('cap-reason').value,
+        questionText: document.getElementById('cap-question').value.trim(),
+        imageData: captureImageData,
+        answer: document.getElementById('cap-answer').value.trim(),
+        note,
+        reviewCount: 0,
+        nextReviewDate: dateOffset(0),
+        status: 'active',
+        masteredAt: null,
+        priority: document.getElementById('cap-priority').checked,
+        parentMessage: note,
+        history: []
+      };
+      items.unshift(newItem);
+      selectedBundleIds.add(newItem.id);
+      saveItems();
+      resetCaptureForm();
+      showToast('🎉 已入库并加入今日闯关包');
+      switchTab('dashboard');
+    }
+
+    /***********************************************************
+     * 3. 组卷与下发
+     ***********************************************************/
+    function getFilteredBundleItems() {
+      const t = document.getElementById('bundle-type').value;
+      const m = document.getElementById('bundle-mode').value;
+      return items.filter(i => {
+        if (t && i.type !== t) return false;
+        if (m === 'priority' && !i.priority) return false;
+        if (m === 'stubborn') {
+          const acc = getAccuracy(i);
+          if (!(i.status === 'active' && acc.rate < 60)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderBundleList() {
+      const list = getFilteredBundleItems();
+      document.getElementById('bundle-selected-label').textContent = `已选 ${selectedBundleIds.size} 题`;
+      document.getElementById('bundle-list').innerHTML = list.map(i => {
+        const checked = selectedBundleIds.has(i.id);
+        return `
+          <label class="glass-card rounded-2xl p-3 flex items-start gap-2.5 cursor-pointer">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleBundleId('${i.id}')" class="mt-1 accent-violet-600" />
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 text-[10px] font-bold text-purple-700">
+                <span>${esc(i.type)}</span>
+                <span>·</span>
+                <span>${esc(i.errorReason)}</span>
+                ${i.priority ? '<span class="text-fuchsia-600">🎯</span>' : ''}
+              </div>
+              <div class="text-xs font-semibold text-indigo-950 line-clamp-2 mt-0.5">${esc(i.questionText)}</div>
+            </div>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function toggleBundleId(id) {
+      if (selectedBundleIds.has(id)) selectedBundleIds.delete(id);
+      else selectedBundleIds.add(id);
+      document.getElementById('bundle-selected-label').textContent = `已选 ${selectedBundleIds.size} 题`;
+    }
+
+    function selectAllFilteredBundle() {
+      getFilteredBundleItems().forEach(i => selectedBundleIds.add(i.id));
+      renderBundleList();
+    }
+
+    function clearBundleSelection() {
+      selectedBundleIds.clear();
+      renderBundleList();
+    }
+
+    function openPrintPreview(mode) {
+      currentPrintMode = mode;
+      const chosen = items.filter(i => selectedBundleIds.has(i.id));
+      if (!chosen.length) { showToast('请先勾选至少一道错题'); return; }
+      document.getElementById('print-mode-badge').textContent = mode === 'pure' ? 'A4 去答案版' : 'A4 解析版';
+      document.getElementById('print-sheet-card').innerHTML = `
+        <div class="border-b-2 border-slate-900 pb-2.5 mb-4">
+          <div class="text-base font-extrabold">高中英语错题重做卷（${mode === 'pure' ? '去答案版' : '解析版'}）</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">日期：${dateOffset(0)} · 共 ${chosen.length} 题</div>
+        </div>
+        <div class="space-y-4">
+          ${chosen.map((it, idx) => `
+            <div class="print-item text-xs">
+              <div class="font-bold text-slate-900">${idx + 1}. [${esc(it.type)}] ${esc(it.questionText)}</div>
+              ${mode === 'pure'
+                ? '<div class="border-b border-dashed border-slate-300 h-6 mt-2"></div>'
+                : `<div class="mt-1.5 p-2 bg-slate-50 rounded-lg text-[11px] text-slate-700"><strong>答案：</strong>${esc(it.answer)} ｜ <strong>提示：</strong>${esc(it.note || '')}</div>`
+              }
+            </div>
+          `).join('')}
+        </div>
+      `;
+      document.getElementById('print-preview-modal').classList.remove('hidden');
+    }
+
+    function switchPrintSheetMode() {
+      openPrintPreview(currentPrintMode === 'pure' ? 'answer' : 'pure');
+    }
+
+    function closePrintPreview() {
+      document.getElementById('print-preview-modal').classList.add('hidden');
+    }
+
+    function exportChallengePack() {
+      const chosen = items.filter(i => selectedBundleIds.has(i.id));
+      if (!chosen.length) { showToast('请先勾选至少一道错题'); return; }
+      const pack = {
+        packType: 'today_challenge_pack',
+        exportedAt: dateOffset(0),
+        count: chosen.length,
+        items: chosen
+      };
+      downloadJSON(pack, `today_challenge_pack_${dateOffset(0)}.json`);
+      showToast(`🚀 已导出“今日闯关包”（${chosen.length} 题）`);
+    }
+
+    /***********************************************************
+     * 4. 同步与设置
+     ***********************************************************/
+    function downloadJSON(obj, filename) {
+      const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportFullBackup() {
+      downloadJSON(items, `lexnote_parent_backup_${dateOffset(0)}.json`);
+      showToast('⬇️ 已导出全量备份 JSON');
+    }
+
+    function mergeChildJSON(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          const incoming = Array.isArray(parsed) ? parsed : (parsed.items || []);
+          const byId = new Map(items.map(x => [x.id, x]));
+          incoming.forEach(inc => {
+            if (!inc.id) return;
+            const prev = byId.get(inc.id);
+            if (!prev) {
+              byId.set(inc.id, inc);
+            } else {
+              byId.set(inc.id, {
+                ...prev,
+                reviewCount: Math.max(prev.reviewCount || 0, inc.reviewCount || 0),
+                nextReviewDate: inc.nextReviewDate || prev.nextReviewDate,
+                status: inc.status || prev.status,
+                masteredAt: inc.masteredAt || prev.masteredAt,
+                history: inc.history?.length ? inc.history : (prev.history || [])
+              });
+            }
+          });
+          items = Array.from(byId.values());
+          saveItems();
+          document.getElementById('header-sync-subtitle').textContent = `已合并 ${incoming.length} 条进度`;
+          showToast(`🎉 已合并孩子端 ${incoming.length} 条数据`);
+        } catch {
+          showToast('JSON 格式无效，合并失败');
+        }
+        e.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    function testLanInbox() {
+      const url = document.getElementById('lan-url').value.trim();
+      localStorage.setItem(LAN_KEY, url);
+      const badge = document.getElementById('lan-status-badge');
+      if (!url) {
+        badge.textContent = '未配置';
+        showToast('请先填写局域网收件箱地址');
+        return;
+      }
+      badge.textContent = '槽位已就绪';
+      badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
+      showToast('📡 局域网收件箱槽位已记录（单机模拟）');
+    }
+
+    function loadSyncForms() {
+      const cfg = getParentAIConfig();
+      document.getElementById('cfg-endpoint').value = cfg.endpoint || '';
+      document.getElementById('cfg-key').value = cfg.apiKey || '';
+      document.getElementById('cfg-model').value = cfg.model || '';
+      document.getElementById('lan-url').value = localStorage.getItem(LAN_KEY) || '';
+    }
+
+    function saveParentAIConfig() {
+      const cfg = {
+        endpoint: document.getElementById('cfg-endpoint').value.trim(),
+        apiKey: document.getElementById('cfg-key').value.trim(),
+        model: document.getElementById('cfg-model').value.trim()
+      };
+      localStorage.setItem(AI_KEY, JSON.stringify(cfg));
+      showToast('✨ AI 接口设置已保存');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadAll();
+      renderNav();
+      renderDashboard();
+    });
+  </script>
+</body>
+</html>
